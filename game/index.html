@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Duel of the Four Courts</title>
+<link rel="stylesheet" href="src/table.css">
+</head>
+<body>
+<div id="stage">
+  <div id="felt"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- Opponent row -->
+  <header id="vex-row">
+    <div class="duelist" id="vex-panel">
+      <div class="portrait" id="vex-portrait" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 6 C26 6 16 30 18 52 L10 96 L90 96 L82 52 C84 30 74 6 50 6Z" fill="#241a33"/><path d="M50 18 C34 18 27 34 28 50 C29 66 38 78 50 78 C62 78 71 66 72 50 C73 34 66 18 50 18Z" fill="#120c1e"/><circle cx="40" cy="48" r="4" fill="#ffb03a"/><circle cx="60" cy="48" r="4" fill="#ffb03a"/><path d="M38 66 Q50 60 62 66" stroke="#8a6cff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="duelist-info">
+        <div class="duelist-name">VEX <span>the Ash Dealer</span></div>
+        <div class="life-bar"><div class="life-fill vex" id="vex-life-fill"></div><span class="life-num" id="vex-life-num">24</span></div>
+        <div class="taunt" id="vex-taunt">"The ash remembers every hand."</div>
+      </div>
+    </div>
+    <div id="vex-hand" aria-label="Vex's hand"></div>
+    <div id="match-panel">
+      <div id="round-label">ROUND 1</div>
+      <div id="chain-label">CHAIN —</div>
+      <div id="score-label">Damage dealt 0</div>
+      <button id="mute-btn" title="Mute (M)">♪ Sound on</button>
+    </div>
+  </header>
+
+  <!-- Clash zone -->
+  <main id="clash-zone">
+    <div class="clash-slot" id="vex-slot"><div class="slot-label">VEX PLAYS</div></div>
+    <div id="versus">
+      <div id="telegraph">Vex is gathering…</div>
+      <div id="vs-badge">VS</div>
+      <div id="clash-banner">Pick a card to answer</div>
+    </div>
+    <div class="clash-slot" id="player-slot"><div class="slot-label">YOU PLAY</div></div>
+    <aside id="side-panel">
+      <div class="panel-title">THE COURT WHEEL</div>
+      <div class="wheel-line"><span class="dot ember"></span>Ember burns Thorn <b>+4</b></div>
+      <div class="wheel-line"><span class="dot thorn"></span>Thorn drinks Tide <b>+4</b></div>
+      <div class="wheel-line"><span class="dot tide"></span>Tide drowns Ember <b>+4</b></div>
+      <div class="wheel-line"><span class="dot star"></span>Star outshines all <b>+2</b></div>
+      <div class="panel-title log-title">DUEL LOG</div>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <!-- Player row -->
+  <footer id="player-row">
+    <div class="duelist" id="player-panel">
+      <div class="portrait you" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 6 C26 6 16 30 18 52 L10 96 L90 96 L82 52 C84 30 74 6 50 6Z" fill="#3a2410"/><path d="M50 18 C34 18 27 34 28 50 C29 66 38 78 50 78 C62 78 71 66 72 50 C73 34 66 18 50 18Z" fill="#1d1206"/><circle cx="40" cy="48" r="4" fill="#ffd76a"/><circle cx="60" cy="48" r="4" fill="#ffd76a"/><path d="M38 64 Q50 72 62 64" stroke="#ffb03a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="duelist-info">
+        <div class="duelist-name">YOU <span>Ember Adept</span></div>
+        <div class="life-bar"><div class="life-fill you" id="player-life-fill"></div><span class="life-num" id="player-life-num">24</span></div>
+        <div id="ember-row"><span class="ember-label">EMBER</span><span id="ember-orbs"></span></div>
+      </div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="actions">
+      <button id="play-btn" disabled>⚔ Play card</button>
+      <button id="guard-btn" aria-pressed="false">🛡 Guard: off</button>
+      <div class="keys-hint">←/→ or 1–6 pick · Enter play<br>G guard · M mute</div>
+    </div>
+  </footer>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="overlay">
+    <div id="title-fan" aria-hidden="true"></div>
+    <h1 id="game-title">EMBERFALL</h1>
+    <div id="game-subtitle">DUEL OF THE FOUR COURTS</div>
+    <p id="title-blurb">Vex the Ash Dealer telegraphs his court every round.<br>
+    Counter it, outrank it, chain your wins — and bring his life to zero before he brings yours.</p>
+    <div id="difficulty-row" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="squire">Squire<span>Vex 20 life · honest</span></button>
+      <button class="diff-btn selected" data-diff="knight">Knight<span>Vex 24 life · cunning</span></button>
+      <button class="diff-btn" data-diff="monarch">Monarch<span>Vex 28 life · bluffs</span></button>
+    </div>
+    <button id="start-btn">▶ &nbsp;Begin the duel</button>
+    <div id="how-to">
+      <span><b class="c-ember">Ember</b> burns <b class="c-thorn">Thorn</b></span>·
+      <span><b class="c-thorn">Thorn</b> drinks <b class="c-tide">Tide</b></span>·
+      <span><b class="c-tide">Tide</b> drowns <b class="c-ember">Ember</b></span>·
+      <span><b class="c-star">Star</b> outshines all</span>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="overlay hidden">
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-blurb"></p>
+    <div id="end-stats"></div>
+    <button id="rematch-btn">↻ &nbsp;Rematch</button>
+    <button id="title-btn">Back to title</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
